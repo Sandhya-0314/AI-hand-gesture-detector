@@ -1,0 +1,18 @@
+{
+  "name": "ai-hand-gesture-detector",
+  "version": "1.0.0",
+  "description": "Ready-to-run AI hand gesture detection app using webcam input and MediaPipe Hands.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ai",
+    "hand-gesture",
+    "computer-vision",
+    "mediapipe",
+    "webcam"
+  ],
+  "author": "",
+  "license": "MIT"
+}

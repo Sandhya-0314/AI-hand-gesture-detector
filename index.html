@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Hand Gesture Detector</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Camera gesture detector">
+        <video class="input-video" playsinline></video>
+        <canvas class="output-canvas"></canvas>
+        <div class="scan-line" aria-hidden="true"></div>
+
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">AI Vision Lab</p>
+            <h1>Hand Gesture Detector</h1>
+          </div>
+          <div class="action-row">
+            <button id="voiceButton" class="icon-button" type="button" title="Toggle voice">
+              Voice Off
+            </button>
+            <button id="snapshotButton" class="icon-button" type="button" title="Save snapshot">
+              Snapshot
+            </button>
+            <button id="cameraButton" class="primary-button" type="button">
+              Start Camera
+            </button>
+          </div>
+        </div>
+
+        <div class="result-panel" aria-live="polite">
+          <span class="label">Detected sign</span>
+          <strong id="gestureName">Waiting</strong>
+          <span id="gestureHint">Allow camera access to begin detection.</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Gesture tools and results">
+        <div class="brand-block">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Model loading...</span>
+        </div>
+
+        <section class="metrics-grid" aria-label="Live AI metrics">
+          <div>
+            <span>Hand</span>
+            <b id="handednessText">None</b>
+          </div>
+          <div>
+            <span>FPS</span>
+            <b id="fpsText">0</b>
+          </div>
+        </section>
+
+        <section class="sign-guide">
+          <h2>Signs To Show</h2>
+          <div class="gesture-grid">
+            <div class="gesture-card"><span>&#128077;</span><b>Thumbs Up</b><small>Raise only thumb</small></div>
+            <div class="gesture-card"><span>&#9996;</span><b>Peace</b><small>Index + middle</small></div>
+            <div class="gesture-card"><span>&#9995;</span><b>Open Palm</b><small>All fingers open</small></div>
+            <div class="gesture-card"><span>&#9994;</span><b>Fist</b><small>Fold all fingers</small></div>
+            <div class="gesture-card"><span>&#9757;</span><b>Pointing</b><small>Index only</small></div>
+            <div class="gesture-card"><span>&#128076;</span><b>OK Sign</b><small>Thumb + index circle</small></div>
+            <div class="gesture-card"><span>&#129311;</span><b>I Love You</b><small>Thumb, index, pinky</small></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Gesture Powers</h2>
+          <div class="power-list">
+            <div><b>Peace</b><span>Turns on cyber blue mode</span></div>
+            <div><b>Fist</b><span>Turns on focus red mode</span></div>
+            <div><b>Open Palm</b><span>Returns to emerald mode</span></div>
+            <div><b>Thumbs Up</b><span>Confirms detection with voice</span></div>
+            <div><b>OK Sign</b><span>Best for snapshot poses</span></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>Detection History</h2>
+            <button id="clearHistoryButton" class="text-button" type="button">Clear</button>
+          </div>
+          <ol id="historyList" class="history-list">
+            <li>No signs detected yet.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
